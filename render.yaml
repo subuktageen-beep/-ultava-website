@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ultava-construction-developers
+    runtime: static
+    branch: main
+    buildCommand: >-
+      mkdir -p dist &&
+      cp -R assets dist/ &&
+      cp index.html portfolio.html sitemap.xml robots.txt dist/ &&
+      test -n "$RENDER_EXTERNAL_URL" &&
+      sed -i "s|https://subuktageen-beep.github.io/-ultava-website/|${RENDER_EXTERNAL_URL%/}/|g" dist/index.html dist/portfolio.html dist/sitemap.xml dist/robots.txt
+    staticPublishPath: ./dist
